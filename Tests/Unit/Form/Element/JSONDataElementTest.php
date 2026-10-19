@@ -100,5 +100,19 @@ list:
 </table>
 HTML;
         yield 'nested values' => ['{"foo":{"bar": "qux","list":["first","second"]}}', $expected];
+
+        $expected = <<<HTML
+<table class="table table-striped table-hover">
+<tr><th>Field</th><th>Value</th></tr>
+<tr><th>html-value</th><td style="white-space: pre">&lt;b&gt;Bold&lt;/b&gt;</td></tr>
+<tr><th>&lt;b&gt;html-key&lt;/b&gt;</th><td style="white-space: pre">Test</td></tr>
+<tr><th>list</th><td style="white-space: pre">0: &lt;b&gt;Bold&lt;/b&gt;
+1: Test</td></tr>
+<tr><th>nested</th><td style="white-space: pre">list:
+    0: &lt;b&gt;Bold&lt;/b&gt;
+    1: Test</td></tr>
+</table>
+HTML;
+        yield 'xss' => ['{"html-value":"<b>Bold</b>","<b>html-key</b>":"Test","list":["<b>Bold</b>","Test"],"nested":{"list":["<b>Bold</b>","Test"]}}', $expected];
     }
 }

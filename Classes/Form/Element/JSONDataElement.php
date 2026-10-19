@@ -38,8 +38,8 @@ class JSONDataElement extends AbstractFormElement
         foreach ($data as $name => $value) {
             $rows[] = sprintf(
                 '<tr><th>%s</th><td style="white-space: pre">%s</td></tr>',
-                $name,
-                $formatter->format($value)
+                htmlspecialchars($name),
+                htmlspecialchars($formatter->format($value)),
             );
         }
 

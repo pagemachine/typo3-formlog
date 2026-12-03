@@ -58,3 +58,11 @@ jobs:
           TYPO3_API_PASSWORD: ${{secrets.TYPO3_API_PASSWORD}}
           TAG: ${{github.ref_name}}
         run: docker compose run --rm app composer ter:deploy
+
+  workflow-keepalive:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - uses: liskin/gh-workflow-keepalive@v1
